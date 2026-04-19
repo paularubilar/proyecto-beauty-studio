@@ -1,0 +1,283 @@
+// 1. VARIABLES (El "cerebro" de tu diseño)
+$primary-gold: #c5a059;
+$soft-beige: #f9f6f2;
+$dark-charcoal: #2c2c2c;
+$white: #ffffff;
+$shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+$transition: all 0.3s ease;
+
+// 2. ESTILOS GLOBALES Y RESET
+body {
+  font-family: 'Poppins', sans-serif; // Fuente limpia
+  background-color: $soft-beige;
+  color: $dark-charcoal;
+  margin: 0;
+  scroll-behavior: smooth;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+// 3. SECCIONES (Centrado de títulos y contenedores)
+.services, .store {
+  text-align: center; 
+  margin-bottom: 60px;
+
+  .title, .store__title {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: $primary-gold;
+      margin: 15px auto; // Esto centra la línea dorada
+    }
+  }
+}
+
+// 3.5 NAVBAR (Estilo Premium)
+.navbar {
+  background-color: $white;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+  }
+
+  &__logo {
+    h1 {
+      font-family: 'Playfair Display', serif; // Fuente elegante
+      font-size: 1.6rem;
+      margin: 0;
+      color: $dark-charcoal;
+      letter-spacing: 1px;
+      
+      span {
+        color: $primary-gold;
+        font-weight: 300;
+        font-style: italic;
+      }
+    }
+  }
+
+  &__menu {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+    align-items: center;
+    margin: 0;
+
+    @media (max-width: 768px) {
+      display: none; // Se oculta en móvil si no está activo
+      &--active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: $white;
+        padding: 30px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    color: $dark-charcoal;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: $transition;
+    position: relative;
+
+    &:hover {
+      color: $primary-gold;
+    }
+
+    // Pequeña línea decorativa al pasar el mouse
+    &::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 1.5px;
+      bottom: -5px;
+      left: 0;
+      background-color: $primary-gold;
+      transition: $transition;
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+  }
+
+  &__btn {
+    background-color: $primary-gold;
+    color: $white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      background-color: $dark-charcoal;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+  }
+
+  // Botón hamburguesa para móvil
+  &__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    @media (max-width: 768px) {
+      display: flex;
+    }
+
+    .bar {
+      width: 25px;
+      height: 2px;
+      background-color: $dark-charcoal;
+      transition: $transition;
+    }
+  }
+}
+
+// 4. BOTONES DE FILTRO (Estilo "Pills")
+.store__filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid $primary-gold;
+    color: $primary-gold;
+    padding: 8px 25px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: $transition;
+    font-weight: 500;
+
+    &:hover {
+      background: rgba($primary-gold, 0.1);
+    }
+
+    &--active {
+      background: $primary-gold;
+      color: $white;
+      box-shadow: 0 4px 12px rgba($primary-gold, 0.3);
+    }
+  }
+}
+
+// 5. GRIDS (Organización de las Cards)
+.service-grid, .product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+// 6. ESTILOS DE CARDS (Elegancia y Centrado interno)
+.service-card, .product-card {
+  background: $white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: $shadow;
+  transition: $transition;
+  border: 1px solid rgba($primary-gold, 0.1);
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  }
+
+  &__img-container {
+    height: 220px;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; //  la imagen llena el espacio sin estirarse
+      object-position: center; // Centra la parte más importante de la foto   
+      }
+  }
+
+  &__content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; // Centra botones y textos internos
+    text-align: center;
+  }
+
+  &__price {
+    font-weight: bold;
+    color: $primary-gold;
+    font-size: 1.2rem;
+    margin: 10px 0;
+  }
+
+  &__add, &__button {
+    background: $dark-charcoal;
+    color: $white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: $transition;
+
+    &:hover {
+      background: $primary-gold;
+    }
+  }
+}
+
+// 7. FOOTER
+.footer {
+  background: $dark-charcoal;
+  color: $white;
+  padding: 50px 20px;
+  text-align: center;
+  margin-top: 60px;
+}
